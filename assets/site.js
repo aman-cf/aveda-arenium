@@ -144,7 +144,7 @@
     ['Home', 'DKG Landcorp home: developing with purpose, premium homes in the Tricity', '', 'home dkg landcorp dmr builders'],
     ['Our legacy', '25+ years of DMR Builders: highways, bridges, flyovers and public buildings', '#legacy', 'legacy history founders darshan garg rajinder singh brar 2001 dmr'],
     ['Built works', 'Selected highway, bridge and public building projects by the group', '#works', 'projects infrastructure nhai nh-07 nh-503 nangal bathinda meghalaya hoshiarpur judicial bridge highway'],
-    ['How we work', 'Study the site, plan before we build, build hands-on, hand over with care', '#promise', 'process how we work quality planning construction'],
+    ['How we work', 'Built for those who aspire: ambition, customer centricity, excellence, relationships', '#promise', 'how we work values ambition customer excellence relationships process quality'],
     ['Our North Star', 'Vision and mission of DKG Landcorp', '#vision', 'vision mission values'],
     ['Our work ethos', 'Hands-on approach, meticulous planning, uncompromising quality, responsible development', '#ethos', 'ethos values principles'],
     ['Leadership', 'Sanket Garg, Anil Garg and Sumit Garg', '#leadership', 'leadership team directors managing director sanket anil sumit garg people'],
