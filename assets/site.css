@@ -1,4 +1,4 @@
-/* DKG Landcorp — shared site layer.
+/* DKG Landcorp: shared site layer.
    Tokens follow the DKG design system (style guide v1.0): Espresso, Coral, Ivory, Stone, Warm, Clay, Gulf Blue;
    Instrument Serif for display, Hanken Grotesk for labels and body. Components are prefixed so they can sit
    on the Aveda Arenium page next to its own styles. */
@@ -108,6 +108,20 @@ body.locked { overflow: hidden; }
 .gnav-wm small { font: 600 9px/1 var(--sans); letter-spacing: .12em; opacity: .7; margin-right: -.12em; }
 .gnav-end { display: flex; justify-content: flex-end; align-items: center; gap: 24px; }
 .gnav-end .enq { display: inline-flex; align-items: center; gap: 8px; background: none; border: 0; color: inherit; font: inherit; text-transform: inherit; letter-spacing: inherit; cursor: pointer; padding: 6px 0; }
+.gsearch { display: inline-flex; align-items: center; gap: 8px; background: none; border: 0; color: inherit; font: inherit; text-transform: inherit; letter-spacing: inherit; cursor: pointer; padding: 6px 0; }
+.gsrch { position: fixed; inset: 0; z-index: 65; background: #161211cc; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); opacity: 0; visibility: hidden; transition: opacity .35s var(--ease), visibility 0s linear .35s; }
+.gsrch.open { opacity: 1; visibility: visible; transition: opacity .35s var(--ease); }
+.gsrch-in { max-width: 760px; margin: 12vh auto 0; padding: 0 var(--gut); }
+.gsrch-bar { display: flex; align-items: center; gap: 14px; background: var(--ivory); color: var(--espresso); padding: 18px 20px; }
+.gsrch-bar input { flex: 1; border: 0; background: none; outline: none; font: 400 26px/1.1 var(--serif); letter-spacing: -.02em; color: var(--espresso); min-width: 0; }
+.gsrch-bar button { background: none; border: 0; cursor: pointer; font: 600 10px/1 var(--sans); text-transform: uppercase; letter-spacing: .04em; color: var(--taupe-deep); }
+.gsrch-res { list-style: none; margin: 1px 0 0; padding: 0; background: var(--ivory); max-height: 56vh; overflow: auto; }
+.gsrch-res a { display: grid; gap: 4px; padding: 14px 20px; border-top: 1px solid var(--hair-l15); text-decoration: none; color: var(--espresso); }
+.gsrch-res a:hover, .gsrch-res a:focus { background: var(--stone); outline: none; }
+.gsrch-res b { font: 400 21px/1.1 var(--serif); letter-spacing: -.02em; font-weight: 400; }
+.gsrch-res span { color: var(--taupe-deep); font-size: 13px; }
+.gsrch-res .none { padding: 18px 20px; color: var(--taupe-deep); }
+.gsrch-hint { color: #f4efe9b3; margin-top: 14px; }
 .gnav-menu { display: none; background: none; border: 0; color: inherit; font: inherit; text-transform: inherit; letter-spacing: inherit; cursor: pointer; padding: 6px 0; align-items: center; gap: 8px; }
 .gnav-menu i { display: inline-grid; gap: 4px; width: 18px; }
 .gnav-menu i::before, .gnav-menu i::after { content: ''; height: 1px; background: currentColor; }

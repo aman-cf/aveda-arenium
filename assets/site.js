@@ -1,4 +1,4 @@
-/* DKG Landcorp — shared behaviour for every page:
+/* DKG Landcorp: shared behaviour for every page:
    navigation and menu, the enquiry drawer, lead forms (with source tracking), contact buttons,
    smooth scrolling and light reveal animations. Page-specific motion lives in each page. */
 (function () {
@@ -45,7 +45,7 @@
   /* ---------- enquiry drawer ---------- */
   var drawer = $('#drawer'), dbg = $('#drawer-bg'), lastFocus = null;
   var OFFERS = {
-    general: ['Enquire', 'Talk to <em>DKG</em>.', 'Leave your number and our team will call you back, usually the same working day.', 'general'],
+    general: ['Get in touch', 'Talk to <em>DKG</em>.', 'Leave your number and our team will call you back, usually the same working day.', 'general'],
     brochure: ['Brochure', 'Get the Aveda Arenium <em>brochure</em>.', 'We will send the brochure to your WhatsApp or email, and a relationship manager will be in touch.', 'brochure'],
     pricelist: ['Price list', 'Request the <em>price list</em>.', 'Current prices and payment plans for each residence type, shared directly with you.', 'price-list'],
     floorplans: ['Floor plans', 'Get the <em>floor plans</em>.', 'Detailed plans for every typology, from 3,080 to 7,000 sq ft.', 'floor-plans'],
@@ -133,6 +133,76 @@
     if (C.sheetWebhook) return fetch(C.sheetWebhook, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) });
     if (window.console) console.warn('DKG: no lead destination set in assets/config.js (sheetWebhook); this enquiry was not stored.', data);
     return Promise.resolve();
+  }
+
+
+  /* ---------- site search ----------
+     A small built-in index of every page and section; works on Vercel and on GitHub Pages
+     (paths are resolved from where this script was loaded). */
+  var ROOT = (function () { var sc = $('script[src*="assets/site.js"]'); return sc ? sc.src.split('assets/site.js')[0] : location.origin + '/'; })();
+  var IDX = [
+    ['Home', 'DKG Landcorp home: developing with purpose, premium homes in the Tricity', '', 'home dkg landcorp dmr builders'],
+    ['Our legacy', '25+ years of DMR Builders: highways, bridges, flyovers and public buildings', '#legacy', 'legacy history founders darshan garg rajinder singh brar 2001 dmr'],
+    ['Built works', 'Selected highway, bridge and public building projects by the group', '#works', 'projects infrastructure nhai nh-07 nh-503 nangal bathinda meghalaya hoshiarpur judicial bridge highway'],
+    ['How we work', 'Study the site, plan before we build, build hands-on, hand over with care', '#promise', 'process how we work quality planning construction'],
+    ['Our North Star', 'Vision and mission of DKG Landcorp', '#vision', 'vision mission values'],
+    ['Our work ethos', 'Hands-on approach, meticulous planning, uncompromising quality, responsible development', '#ethos', 'ethos values principles'],
+    ['Leadership', 'Sanket Garg, Anil Garg and Sumit Garg', '#leadership', 'leadership team directors managing director sanket anil sumit garg people'],
+    ['On the horizon', 'Register for early access to future DKG launches', '#horizon', 'future launches upcoming new projects register early access'],
+    ['Aveda Arenium', 'Six towers on 12.28 acres at PR-7, GMADA Aerocity, Mohali', 'aveda-arenium', 'aveda arenium project flagship towers luxury apartments mohali aerocity pr-7'],
+    ['Ground-floor plan', 'Retail podium and four private residential lobbies', 'aveda-arenium#plan', 'plan podium retail lobbies shops ground floor'],
+    ['Arrival and hospitality', 'Drop-off, lobbies and the clubhouse arrival', 'aveda-arenium#amenities', 'amenities clubhouse arrival lobby concierge'],
+    ['Landscape', 'Gardens and outdoor spaces at Aveda Arenium', 'aveda-arenium#garden', 'garden landscape green outdoor park'],
+    ['Wellness', 'Pool and sun deck, steam and sauna, jacuzzi, gym, yoga studio, recovery rooms', 'aveda-arenium#wellness', 'wellness pool sauna steam jacuzzi gym fitness yoga recovery spa'],
+    ['Recreation', 'Courts and play spaces', 'aveda-arenium#play', 'recreation sports courts kids play'],
+    ['Residences', '3+1, 4+1, 4+2 and 5+2 homes from about 3,080 to 7,000 sq ft', 'aveda-arenium#residences', 'residences homes apartments floor plans typologies 3+1 4+1 4+2 5+2 3bhk 4bhk 5bhk sq ft size price'],
+    ['Location', 'PR-7 Airport Road, GMADA Aerocity, minutes from Chandigarh International Airport', 'aveda-arenium#location', 'location map airport pr-7 aerocity mohali chandigarh distance'],
+    ['Why now', 'Roads, jobs and services arriving along the airport corridor', 'aveda-arenium#corridor', 'corridor growth investment infrastructure it city'],
+    ['Book a site visit', 'See Aveda Arenium with a relationship manager', 'aveda-arenium#enquire', 'site visit book appointment enquire enquiry price list brochure callback'],
+    ['Work with us', 'Careers, channel partners, land owners, vendors and investors', 'connect', 'work with us connect join partner'],
+    ['Careers', 'Apply for a role at DKG Landcorp', 'connect#careers', 'careers jobs hiring apply employee vacancy cv resume'],
+    ['Channel partners', 'Register as a DKG channel partner', 'connect#partners', 'channel partner broker agent rera brokerage sell'],
+    ['Land owners and JV', 'Joint development, revenue share or outright purchase', 'connect#land', 'land owner joint venture jv development collaboration'],
+    ['Vendors', 'Supply materials and services to DKG projects', 'connect#vendors', 'vendor supplier contractor materials services'],
+    ['Investors', 'Investment enquiries', 'connect#investors', 'investor investment funding'],
+    ['Visit us', 'Corporate office at World Tech 83, Sector 83, Mohali, with map and contact form', 'contact', 'contact visit us office address map phone email directions'],
+    ['Privacy policy', 'How DKG Landcorp handles your details', 'privacy', 'privacy policy data']
+  ];
+  var srch = $('#gsrch'), sq = $('#gsrch-q'), sres = $('#gsrch-res'), sBtns = $$('[data-search]');
+  function srchOpen(o) {
+    if (!srch) return; srch.classList.toggle('open', o); srch.setAttribute('aria-hidden', o ? 'false' : 'true');
+    body.classList.toggle('locked', o); if (window.__lenis) o ? window.__lenis.stop() : window.__lenis.start();
+    if (o) { sq.value = ''; srchRun(); setTimeout(function () { sq.focus(); }, 60); }
+  }
+  function linkFor(t) {
+    var here = location.href.split('#')[0].replace(/index\.html$/, ''), onHome = here === ROOT;
+    if (!t) return ROOT;
+    if (t.charAt(0) === '#') return onHome ? t : ROOT + t;
+    var m = t.split('#'), slash = window.DKG_STATIC ? '/' : '';
+    return ROOT + m[0] + slash + (m[1] ? '#' + m[1] : '');
+  }
+  function srchRun() {
+    var q = (sq.value || '').toLowerCase().trim(), words = q.split(/\s+/).filter(Boolean);
+    var hits = IDX.map(function (e) {
+      var hay = (e[0] + ' ' + e[1] + ' ' + e[3]).toLowerCase(), sc = 0;
+      if (!words.length) return [e, 1];
+      for (var i = 0; i < words.length; i++) { var w = words[i]; if (hay.indexOf(w) < 0) return [e, 0]; sc += e[0].toLowerCase().indexOf(w) >= 0 ? 3 : 1; }
+      return [e, sc];
+    }).filter(function (h) { return h[1] > 0; }).sort(function (a, b) { return b[1] - a[1]; });
+    if (!words.length) hits = hits.slice(0, 8);
+    var esc = function (t) { return t.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    sres.innerHTML = hits.length ? hits.map(function (h) {
+      var e = h[0], href = linkFor(e[2]);
+      return '<li><a href="' + href + '"><b>' + esc(e[0]) + '</b><span>' + esc(e[1]) + '</span></a></li>';
+    }).join('') : '<li class="none">No results. Try “residences”, “wellness” or “careers”.</li>';
+  }
+  sBtns.forEach(function (b) { b.addEventListener('click', function () { srchOpen(true); }); });
+  if (srch) {
+    sq.addEventListener('input', srchRun);
+    $$('[data-search-close]', srch).forEach(function (b) { b.addEventListener('click', function () { srchOpen(false); }); });
+    srch.addEventListener('click', function (e) { if (e.target === srch) srchOpen(false); var a = e.target.closest && e.target.closest('a'); if (a) srchOpen(false); });
+    sq.addEventListener('keydown', function (e) { if (e.key === 'Enter') { var a = $('a', sres); if (a) { a.click(); location.href = a.href; } } });
+    addEventListener('keydown', function (e) { if (e.key === 'Escape' && srch.classList.contains('open')) srchOpen(false); if ((e.key === '/' || (e.key === 'k' && (e.metaKey || e.ctrlKey))) && !srch.classList.contains('open') && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); srchOpen(true); } });
   }
 
   /* ---------- action bar + WhatsApp button ---------- */

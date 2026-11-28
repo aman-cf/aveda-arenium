@@ -37,10 +37,10 @@ module.exports = [
     image: '/assets/img/dkg/bridge-road.webp', imageAlt: 'A long highway bridge curving over open water',
     cta: 'general',
     body: [
-      p('Before DKG Landcorp built homes, its parent company built roads. Over more than 25 years, DMR Builders delivered tunnels, bridges, highways and flyovers across Punjab, working with the Punjab Government, the National Highways Authority of India and district corporations.'),
+      p('Before DKG Landcorp built homes, its parent company built roads. Over more than 25 years, DMR Builders delivered tunnels, bridges, highways and flyovers, working with the Indian Government, the National Highways Authority of India and district corporations.'),
       p('That history is not a footnote. It shapes how DKG approaches every residential project.'),
       h2('Public works leave no room for shortcuts'),
-      p('An elevated highway or a rail overbridge is inspected, load-tested and used by thousands of people every day from the moment it opens. The group\'s record includes a six-lane elevated structure at Rayya, a four-lane rail overbridge on NH-503 at Nangal, judicial complexes at Zira and Gurdaspur, the four-laning of NH-07 at Bathinda, and the flyover and Medicity Junction at Mullanpur.'),
+      p('An elevated highway or a rail overbridge is inspected, load-tested and used by thousands of people every day from the moment it opens. The group\'s record includes a four-lane road over bridge on NH-503 at Nangal, the four-laning of NH-07 from Bathinda to the Malout intersection, the two-laning of the Ranikhor–Baghmara highway in Meghalaya, and the judicial court complex at Hoshiarpur.'),
       h2('Planning before pouring'),
       p('Infrastructure is planned in detail before any concrete is poured: structure, services, drainage and schedules are settled up front. DKG applies the same sequence to housing, which is why plans, typologies and services at Aveda Arenium were resolved with the architects, Studio Symbiosis, early in design.'),
       h2('Hands-on leadership'),

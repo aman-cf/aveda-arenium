@@ -1,4 +1,4 @@
-// POST /api/lead — receives every form on the site and forwards the lead to whichever
+// POST /api/lead: receives every form on the site and forwards the lead to whichever
 // destinations are switched on in Vercel → Project → Settings → Environment Variables.
 // Nothing is hard-wired: add a variable, redeploy, and that destination starts receiving leads.
 //
@@ -10,7 +10,7 @@
 //   WHATSAPP_WEBHOOK      WhatsApp provider endpoint (Interakt, AiSensy, Gupshup…; optional WHATSAPP_TOKEN)
 //
 // Until at least one is set, leads are written to the Vercel runtime log (Project → Logs) so none are lost
-// silently during setup — but logs are short-lived, so connect a destination before running ads.
+// silently during setup: but logs are short-lived, so connect a destination before running ads.
 
 const TYPES = ['general', 'brochure', 'price-list', 'floor-plans', 'site-visit', 'callback', 'future-launch', 'home-enquiry',
   'aveda-enquiry', 'contact', 'careers', 'channel-partner', 'land-jv', 'vendor', 'investor', 'newsletter'];

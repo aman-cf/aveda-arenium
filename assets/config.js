@@ -1,4 +1,4 @@
-/* DKG Landcorp — site settings. Fill these in and every page updates.
+/* DKG Landcorp: site settings. Fill these in and every page updates.
    Anything left empty stays hidden on the site (no placeholder text is shown to visitors). */
 window.DKG_CONFIG = {
   phone: '',          // sales phone as people should dial it, e.g. '+91 98765 43210' (shows Call buttons)
