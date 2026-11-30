@@ -12,7 +12,7 @@ const SITE = 'https://dkglandcorp.com';
 // The Journal (blog) is built but switched off for launch. Set to true to bring back its links and home section,
 // and restore the /blog rewrites in vercel.json (see docs/LEADS.md).
 const JOURNAL = false;
-const V = '20261128d';                                   // bump to refresh cached CSS/JS
+const V = '20261130';                                   // bump to refresh cached CSS/JS
 
 const arrow = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 8.5 L8.5 1.5 M3 1.5 H8.5 V7" fill="none" stroke="currentColor"/></svg>';
 const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.9-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>';
@@ -122,23 +122,37 @@ ${JOURNAL ? `    <a href="/blog"${cur('blog')}><small>04</small><em>Journal</em>
   },
   footer() {
     return `<footer class="gfoot" id="foot" data-tone="dark">
-  <div class="gfoot-top">
-    <div class="gfoot-news">
-      <span class="lbl">Updates</span>
-      <p>New launches, site progress and the Tricity market, once a month.</p>
-      <form class="lf" data-type="newsletter" data-need="email" style="gap:8px">
-        <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
-        <div class="gfoot-news-row" style="display:flex;gap:12px;align-items:flex-end;border-bottom:1px solid var(--hair-d15)"><label class="sr" for="nl-email" style="position:absolute;left:-9999px">Email</label><input id="nl-email" name="email" type="email" autocomplete="email" placeholder="Your email" style="flex:1;min-width:0;border:0;background:transparent;color:var(--bone);font:400 18px/1.2 var(--serif);padding:8px 0"><button type="submit" style="background:none;border:0;color:var(--bone);font:600 11px/1 var(--sans);text-transform:uppercase;letter-spacing:.02em;padding:10px 0;cursor:pointer">Subscribe</button></div>
-        <p class="err" role="alert" style="color:#f08a7f"></p>
-      </form>
+  <svg class="gfoot-swoosh" viewBox="0 0 900 520" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="gsw" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#c9a46e" stop-opacity="0"/><stop offset=".55" stop-color="#e6c493" stop-opacity=".55"/><stop offset="1" stop-color="#f3dcb2" stop-opacity=".9"/></linearGradient></defs>
+    ${Array.from({ length: 34 }, (_, k) => `<path d="M${-40 + k * 3} 520 C ${330 + k * 4} ${470 - k * 3}, ${640 + k * 2} ${300 - k * 4}, ${900} ${40 + k * 5}" fill="none" stroke="url(#gsw)" stroke-width="${k % 7 ? .6 : 1.2}" opacity="${(.25 + (k / 34) * .6).toFixed(2)}"/>`).join('')}
+  </svg>
+  <div class="gfoot-news">
+    <div class="gfoot-news-t">
+      <span class="gfoot-kick">Stay updated</span>
+      <h2>Insights. Milestones. <em>What's Next.</em></h2>
+      <p>Subscribe for curated updates on our developments, company news and the evolving real estate landscape across the Tricity.</p>
     </div>
-    <div><span class="lbl">Explore</span><a href="/">Home</a><a href="/aveda-arenium">Aveda Arenium</a><a href="/connect">Work with us</a>${JOURNAL ? '<a href="/blog">Journal</a>' : ''}<a href="/contact">Visit us</a></div>
-    <div><span class="lbl">Work with us</span><a href="/connect#careers">Careers</a><a href="/connect#partners">Channel partners</a><a href="/connect#land">Land owners &amp; JV</a><a href="/connect#vendors">Vendors &amp; investors</a></div>
-    <div><span class="lbl">Corporate office</span><span>World Tech 83, Ground Floor, Plot I-9, IT City Road, Sector 83, Mohali, Punjab 140306</span><a data-phone href="#"></a><a data-email href="#"></a>
-      <span style="display:flex;gap:16px;margin-top:8px" data-hide-empty><a data-social="instagram" href="#">Instagram</a><a data-social="facebook" href="#">Facebook</a><a data-social="youtube" href="#">YouTube</a><a data-social="linkedin" href="#">LinkedIn</a></span></div>
+    <form class="lf gfoot-form" data-type="newsletter" data-need="email">
+      <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="gfoot-form-row"><label class="sr" for="nl-email">Email</label><input id="nl-email" name="email" type="email" autocomplete="email" placeholder="Enter your email address"><button type="submit">Subscribe <svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 10 10 2M4 2h6v6"/></svg></button></div>
+      <p class="err" role="alert"></p>
+    </form>
+    <div class="lf-done" hidden><h3 data-thx>Thank you.</h3><p>You're subscribed. We'll write when there's something worth sharing.</p></div>
   </div>
-  <div class="gfoot-big" aria-hidden="true">DKG <em>Landcorp</em></div>
-  <div class="gfoot-bot"><span>© 2026 DKG Landcorp, an Entity by DMR Builders · Developing With Purpose</span><nav><a href="/privacy">Privacy</a><span data-rera="aveda">RERA <span data-rera-no></span></span></nav></div>
+  <div class="gfoot-main">
+    <div class="gfoot-brand">
+      <img src="/img/dkg-logo-white.png" alt="DKG Landcorp" width="437" height="256">
+      <span class="gfoot-kick">Developing with purpose</span>
+    </div>
+    <nav class="gfoot-col" aria-label="Explore"><span class="gfoot-kick">Explore</span><a href="/">Home</a><a href="/#legacy">About Us</a><a href="/#promise">Our Approach</a><a href="/aveda-arenium">Our Developments</a><a href="/#vision">Vision &amp; Mission</a>${JOURNAL ? '<a href="/blog">News &amp; Media</a>' : ''}<a href="/contact">Contact Us</a></nav>
+    <nav class="gfoot-col" aria-label="Work with us"><span class="gfoot-kick">Work with us</span><a href="/connect#careers">Careers</a><a href="/connect#partners">Channel Partners</a><a href="/connect#land">Land Owners &amp; JV</a><a href="/connect#vendors">Vendors &amp; Investors</a></nav>
+    <div class="gfoot-col gfoot-office"><span class="gfoot-kick">Corporate office</span>
+      <p><svg viewBox="0 0 24 24" fill="currentColor" class="pin"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg><span>World Tech 83, Ground Floor,<br>Plot I-9, IT City Road, Sector 83,<br>Mohali, Punjab 140306</span></p>
+      <a data-phone href="#"></a><a data-email href="#"></a>
+      <div class="gfoot-social" data-hide-empty><a data-social="linkedin" href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 9h-3v11h3V9Zm.3-3.4a1.8 1.8 0 1 0-3.6 0 1.8 1.8 0 0 0 3.6 0ZM20.5 13.4c0-3-1.6-4.6-3.9-4.6-1.8 0-2.6 1-3 1.7V9h-3v11h3v-5.9c0-1.6.6-2.6 2-2.6 1.3 0 1.9.9 1.9 2.6V20h3v-6.6Z"/></svg></a><a data-social="instagram" href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8" fill="currentColor"/></svg></a><a data-social="youtube" href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8ZM10 15V9l5.2 3L10 15Z"/></svg></a><a data-social="facebook" href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21h3Z"/></svg></a></div>
+    </div>
+  </div>
+  <div class="gfoot-bot"><span>© 2026 DKG Landcorp. All Rights Reserved.</span><nav><a href="/privacy">Privacy Policy</a><span data-rera="aveda">RERA <span data-rera-no></span></span></nav></div>
 </footer>`;
   },
   scripts(extra = '') {

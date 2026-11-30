@@ -17,8 +17,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=20261128d">
-<script src="/assets/config.js?v=20261128d"></script>
+<link rel="stylesheet" href="/assets/site.css?v=20261130">
+<script src="/assets/config.js?v=20261130"></script>
 
 </head>
 <body class="dkg" data-wa-msg="Hello DKG Landcorp, I'd like to know more about your projects.">
@@ -62,21 +62,27 @@
   .hero-logo { width: 36vw; }
 }
 
-.legacy { background: var(--espresso); color: var(--bone); position: relative; overflow: hidden; }
+.legacy { background: radial-gradient(ellipse 70% 90% at 22% 50%, #3b2517 0%, #24170f 48%, #170f0b 100%); color: var(--bone); position: relative; overflow: hidden; }
 .legacy-in { position: relative; display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; align-items: center; }
 .legacy-flower { margin: 0; position: relative; align-self: stretch; }
-.legacy-flower img { position: absolute; left: -6vw; top: 50%; width: min(64vw, 980px); height: auto; transform-origin: 22% 55%; will-change: transform, opacity; opacity: 0; filter: drop-shadow(0 30px 60px #00000080); }
-.legacy-txt { display: grid; gap: 28px; align-content: center; padding: clamp(96px, 14vh, 160px) var(--gutr) clamp(96px, 14vh, 160px) clamp(16px, 3vw, 48px); position: relative; z-index: 1; }
-.legacy-txt .body { color: #f4efe9cc; max-width: 520px; margin: 0; }
-.legacy-txt .body b { color: var(--bone); font-weight: 600; }
-.legacy-note { border-top: 1px solid var(--hair-d15); padding-top: 20px; }
-.counts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 16px; max-width: 560px; }
-.counts > div { border-top: 1px solid var(--hair-d15); padding-top: 14px; display: grid; gap: 8px; align-content: start; }
-.counts .lbl { color: var(--taupe); }
-.num { font: 400 clamp(48px, 5.2vw, 80px)/.9 var(--serif); letter-spacing: -.04em; display: flex; align-items: baseline; gap: 4px; }
-.num small { font-size: .34em; color: var(--taupe); letter-spacing: -.01em; }
+.legacy-flower img { position: absolute; left: -8vw; top: 50%; width: min(70vw, 1100px); height: auto; transform-origin: 22% 55%; will-change: transform, opacity; opacity: 0; filter: drop-shadow(0 30px 60px #00000080); }
+.legacy-txt { display: grid; gap: 22px; align-content: center; padding: clamp(96px, 14vh, 160px) var(--gutr) clamp(96px, 14vh, 160px) clamp(16px, 3vw, 48px); position: relative; z-index: 1; max-width: 720px; }
+.gold-lbl { color: #d9b27c !important; display: flex; align-items: center; gap: 28px; letter-spacing: .08em !important; }
+.gold-lbl::after { content: ''; width: 120px; height: 1px; background: #c9a46e; }
+.legacy-txt .dxl { color: #fbf3e7; font-size: clamp(44px, 4.4vw, 68px); }
+.legacy-txt .dxl em { color: #e0b77e; }
+.legacy-txt .body { color: #f4ece0d9; max-width: 560px; margin: 0; font-size: 15px; line-height: 1.6; }
+.counts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 700px; border-top: 1px solid #c9a46e8c; padding-top: 28px; margin-top: 18px; }
+.counts > div { display: grid; gap: 12px; align-content: start; padding: 0 24px; border-left: 1px solid #c9a46e59; }
+.counts > div:first-child { padding-left: 0; border-left: 0; }
+.counts .lbl { color: #f1e6d6cc; letter-spacing: .1em; line-height: 1.5; }
+.num { font: 400 clamp(52px, 5.4vw, 84px)/.9 var(--serif); letter-spacing: -.04em; display: flex; align-items: baseline; gap: 4px; color: #fbf3e7; }
+.num small { font-size: .42em; color: #e0b77e; letter-spacing: -.01em; }
+.num small.it { font-style: italic; }
 .ip img { position: absolute; left: 0; top: -10%; width: 100%; height: 120%; object-fit: cover; will-change: transform; }
 @media (max-width: 820px) {
+  .counts > div { padding: 0 12px; } .gold-lbl::after { width: 48px; }
+  .num { font-size: 40px; } .counts .lbl { font-size: 9px; letter-spacing: .06em; }
   .legacy-in { grid-template-columns: 1fr; min-height: 0; }
   .legacy-flower { height: 62vw; } .legacy-flower img { width: 110vw; left: -24vw; }
   .legacy-txt { padding: 24px var(--gut) 96px; }
@@ -166,15 +172,37 @@
 .leader h3 { font: 400 30px/1 var(--serif); letter-spacing: -.03em; margin: 0; }
 @media (max-width: 820px) { .leaders { grid-template-columns: 1fr; } }
 
-.feat { position: relative; color: var(--bone); background: var(--espresso); }
-.feat-band { position: relative; height: 100vh; overflow: hidden; clip-path: inset(10% 8%); will-change: clip-path; }
-.feat-band img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); will-change: transform; }
-.feat-band::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, #161211e6 0%, #16121166 40%, #16121122 70%); }
-.feat-txt { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding-bottom: clamp(32px, 8vh, 80px); }
-.feat-stats { display: flex; gap: 32px; flex-wrap: wrap; }
-.feat-stats div { display: grid; gap: 4px; }
-.feat-stats b { font: 400 clamp(32px, 3vw, 44px)/.9 var(--serif); letter-spacing: -.03em; font-weight: 400; }
-.feat .links .tl { color: var(--bone); }
+.feat { position: relative; color: var(--bone); background: #120d0a; }
+.feat-band { position: relative; height: 100vh; min-height: 640px; overflow: hidden; clip-path: inset(10% 8%); will-change: clip-path; }
+.feat-band img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; transform: scale(1.12); will-change: transform; }
+.feat-band::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, #120d0af7 0%, #120d0ad9 26%, #120d0a59 50%, #120d0a00 66%), linear-gradient(to bottom, #120d0a99 0%, #120d0a00 18%); }
+.feat-txt { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: 0 clamp(16px, 5vw, 80px) clamp(28px, 6vh, 64px); display: grid; grid-template-columns: 1fr 1.05fr; gap: 24px 48px; align-items: end; }
+.feat-l { display: grid; gap: 22px; padding-bottom: 72px; }
+.feat-l .lbl { color: #f4ece0e6; letter-spacing: .06em; }
+.feat-h { margin: 0; font: 400 clamp(46px, 4.8vw, 76px)/.98 var(--serif); letter-spacing: -.03em; color: #fbf3e7; }
+.feat-h em { font-style: italic; }
+.feat-r { display: grid; gap: 26px; }
+.feat-r p { margin: 0; padding-left: 48px; border-left: 1px solid #f4ece040; font: 400 clamp(15px, 1.15vw, 18px)/1.45 var(--sans); color: #f4ece0e6; max-width: 600px; }
+.feat-stats { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; padding-left: 48px; border-left: 1px solid #f4ece040; }
+.feat-stats div { display: grid; gap: 6px; padding: 0 28px; border-left: 1px solid #f4ece033; }
+.feat-stats div:first-child { padding-left: 0; border-left: 0; }
+.feat-stats svg { width: 26px; height: 26px; color: #d9b27c; margin-bottom: 8px; }
+.feat-stats b { font: 400 clamp(26px, 2.2vw, 34px)/.95 var(--serif); letter-spacing: -.02em; font-weight: 400; color: #fbf3e7; }
+.feat-stats .lbl { color: #f4ece0cc; letter-spacing: .06em; }
+.feat-links { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; padding-left: 0; }
+.feat-links .tl { color: #fbf3e7; border-bottom: 0; width: auto; padding: 4px 0; gap: 18px; }
+.feat-links .tl + .tl { padding-left: 28px; border-left: 1px solid #f4ece040; }
+@media (max-width: 900px) {
+  .feat-band { height: auto; min-height: 0; aspect-ratio: auto; clip-path: none !important; }
+  .feat-band img { position: relative; height: 56vh; }
+  .feat-band::after { background: linear-gradient(to top, #120d0a 0%, #120d0a00 35%), linear-gradient(to bottom, #120d0a99 0%, #120d0a00 22%); }
+  .feat-txt { position: relative; grid-template-columns: 1fr; padding-top: 32px; }
+  .feat-l { padding-bottom: 0; }
+  .feat-r p, .feat-stats { padding-left: 0; border-left: 0; }
+  .feat-stats { grid-template-columns: 1fr 1fr; gap: 20px 0; }
+  .feat-stats div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .feat-links .tl + .tl { padding-left: 0; border-left: 0; }
+}
 
 .horizon-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: center; }
 .horizon-grid .ip { aspect-ratio: 1; }
@@ -270,14 +298,14 @@
   <div class="legacy-in">
     <figure class="legacy-flower" id="flower" aria-hidden="true"><img src="/assets/img/dkg/flower-cut.webp" alt="" loading="lazy" decoding="async"></figure>
     <div class="legacy-txt">
-      <span class="lbl" style="color:var(--taupe)">4.0 · Our legacy in numbers</span>
-      <h2 class="dxl rise" data-rise>Built on what <em>endures</em>.</h2>
-      <p class="body">Every structure the group has delivered was planned in detail before a single pour, built with modern construction technology and engineering excellence, and made to carry the region's daily movement for decades.</p>
-      <p class="body">That discipline is the foundation every DKG Landcorp home now stands on.</p>
+      <span class="lbl gold-lbl">Our legacy in numbers</span>
+      <h2 class="dxl rise" data-rise>A Legacy of Trust.<br>A Foundation for <em>Tomorrow</em>.</h2>
+      <p class="body">For over 25 years, the group behind DKG Landcorp has been driven by a simple belief: to build with purpose, deliver with integrity and create lasting value.</p>
+      <p class="body">What began with a commitment to quality has evolved into a trusted real estate enterprise, shaping landmark developments across the region and setting new benchmarks for thoughtful living.</p>
       <div class="counts" id="counts">
-        <div><span class="num"><span class="tnum" data-count="25">0</span><small>+</small></span><span class="lbl">Years of excellence, 2001–2026</span></div>
-        <div><span class="num"><span class="tnum" data-count="6">0</span><small>+</small></span><span class="lbl">Landmark public works</span></div>
-        <div><span class="num"><span class="tnum" data-count="12.28" data-dec="2">0</span><small>acres</small></span><span class="lbl">Flagship on PR-7</span></div>
+        <div><span class="num"><span class="tnum" data-count="25">0</span><small>+</small></span><span class="lbl">Years of excellence<br>(2001–2026)</span></div>
+        <div><span class="num"><span class="tnum" data-count="6">0</span><small>+</small></span><span class="lbl">Landmark<br>developments</span></div>
+        <div><span class="num"><span class="tnum" data-count="12.28" data-dec="2">0</span><small class="it">acres</small></span><span class="lbl">Flagship landholding<br>on PR-7</span></div>
       </div>
     </div>
   </div>
@@ -388,12 +416,20 @@
   <div class="feat-band" id="featband">
     <img src="/img/cover.webp" alt="Aveda Arenium's towers above the retail podium at dusk" loading="lazy" decoding="async">
   </div>
-  <div class="feat-txt wrap split">
-    <div class="stack"><span class="lbl" style="color:#f4efe9cc">10.0 · Our flagship</span><h2 class="dxl">Aveda <em>Arenium</em>.</h2></div>
-    <div class="rc stack" style="align-self:end">
-      <p class="body" style="color:#f4efe9d9">Six towers above a retail and clubhouse podium on 12.28 acres of GMADA Aerocity, five minutes from Chandigarh International Airport. Architecture by Studio Symbiosis.</p>
-      <div class="feat-stats"><div><b class="tnum">6</b><span class="lbl" style="color:#f4efe9b3">Towers</span></div><div><b class="tnum">4</b><span class="lbl" style="color:#f4efe9b3">Typologies</span></div><div><b class="tnum">3,080–7,000</b><span class="lbl" style="color:#f4efe9b3">Sq ft</span></div></div>
-      <div class="links"><a class="tl" href="/aveda-arenium">Explore the project<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 8.5 L8.5 1.5 M3 1.5 H8.5 V7" fill="none" stroke="currentColor"/></svg></a><button class="tl" type="button" data-enquire="brochure" data-project="Aveda Arenium">Get the brochure<span class="dot"></span></button><button class="tl" type="button" data-enquire="visit" data-project="Aveda Arenium">Book a site visit<span class="dot"></span></button></div>
+  <div class="feat-txt">
+    <div class="feat-l">
+      <span class="lbl">10.0 · Our flagship</span>
+      <h2 class="feat-h">A New Benchmark<br>in <em>Luxury</em> Living.</h2>
+    </div>
+    <div class="feat-r">
+      <p>A landmark development in Mohali's Aerocity, thoughtfully planned across 12.28 acres at a prime, well-connected location near the International Airport, in collaboration with Studio Symbiosis.</p>
+      <div class="feat-stats">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="m2 12 10 5 10-5M2 16l10 5 10-5"/></svg><b class="tnum">~12.28</b><span class="lbl">Acres</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 21V5l7-2v18M11 21V8h9v13M2 21h20M7 8h1M7 12h1M7 16h1M14 11h3M14 14h3M14 17h3"/></svg><b class="tnum">6</b><span class="lbl">Towers</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="3" width="7.5" height="7.5" rx="1"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1"/></svg><b class="tnum">4</b><span class="lbl">Typologies</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M9 3H3v6M15 3h6v6M3 15v6h6M21 15v6h-6M3 3l6 6M21 3l-6 6M3 21l6-6M21 21l-6-6"/></svg><b class="tnum">3,080–7,000</b><span class="lbl">Sq ft</span></div>
+      </div>
+      <div class="feat-links"><a class="tl" href="/aveda-arenium">Explore our vision<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 8.5 L8.5 1.5 M3 1.5 H8.5 V7" fill="none" stroke="currentColor"/></svg></a><button class="tl" type="button" data-enquire="general" data-project="Aveda Arenium">Get in touch<span class="dot"></span></button><button class="tl" type="button" data-enquire="brochure" data-project="Aveda Arenium">Register your interest<span class="dot"></span></button></div>
     </div>
   </div>
 </section>
@@ -405,7 +441,7 @@
     <div class="stack" style="padding-left:clamp(0px,4vw,64px)">
       <span class="lbl muted">11.0 · On the horizon</span>
       <h2 class="dxl rise" data-rise>A new chapter in Tricity's <em>real estate</em>.</h2>
-      <p class="body">More DKG landmarks are in planning. Register now and you will hear about each launch first, with early access before public release.</p>
+      <p class="body">A landmark development is on the horizon. Register your interest to be among the first to receive exclusive updates, as we prepare to unveil a significant addition to the Tricity skyline.</p>
       <form class="lf" data-type="future-launch" style="max-width:440px">
         <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
         <div class="f2"><div class="f"><label for="h-name">Name</label><input id="h-name" name="name" autocomplete="name" placeholder="Your name"></div><div class="f"><label for="h-phone">Mobile</label><input id="h-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91"></div></div>
@@ -456,23 +492,37 @@
 </main>
 
 <footer class="gfoot" id="foot" data-tone="dark">
-  <div class="gfoot-top">
-    <div class="gfoot-news">
-      <span class="lbl">Updates</span>
-      <p>New launches, site progress and the Tricity market, once a month.</p>
-      <form class="lf" data-type="newsletter" data-need="email" style="gap:8px">
-        <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
-        <div class="gfoot-news-row" style="display:flex;gap:12px;align-items:flex-end;border-bottom:1px solid var(--hair-d15)"><label class="sr" for="nl-email" style="position:absolute;left:-9999px">Email</label><input id="nl-email" name="email" type="email" autocomplete="email" placeholder="Your email" style="flex:1;min-width:0;border:0;background:transparent;color:var(--bone);font:400 18px/1.2 var(--serif);padding:8px 0"><button type="submit" style="background:none;border:0;color:var(--bone);font:600 11px/1 var(--sans);text-transform:uppercase;letter-spacing:.02em;padding:10px 0;cursor:pointer">Subscribe</button></div>
-        <p class="err" role="alert" style="color:#f08a7f"></p>
-      </form>
+  <svg class="gfoot-swoosh" viewBox="0 0 900 520" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="gsw" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#c9a46e" stop-opacity="0"/><stop offset=".55" stop-color="#e6c493" stop-opacity=".55"/><stop offset="1" stop-color="#f3dcb2" stop-opacity=".9"/></linearGradient></defs>
+    <path d="M-40 520 C 330 470, 640 300, 900 40" fill="none" stroke="url(#gsw)" stroke-width="1.2" opacity="0.25"/><path d="M-37 520 C 334 467, 642 296, 900 45" fill="none" stroke="url(#gsw)" stroke-width="0.6" opacity="0.27"/><path d="M-34 520 C 338 464, 644 292, 900 50" fill="none" stroke="url(#gsw)" stroke-width="0.6" opacity="0.29"/><path d="M-31 520 C 342 461, 646 288, 900 55" fill="none" stroke="url(#gsw)" stroke-width="0.6" opacity="0.30"/><path d="M-28 520 C 346 458, 648 284, 900 60" fill="none" stroke="url(#gsw)" stroke-width="0.6" opacity="0.32"/><path d="M-25 520 C 350 455, 650 280, 900 65" fill="none" stroke="url(#gsw)" stroke-width="0.6" opacity="0.34"/><path d="M-22 520 C 354 452, 652 276, 900 70" fill="none" stroke="url(#gsw)" stroke-width="0.6" opacity="0.36"/><path d="M-19 520 C 358 449, 654 272, 900 75" fill="none" stroke="url(#gsw)" stroke-width="1.2" opacity="0.37"/><path d="M-16 520 C 362 446, 656 268, 900 80" fill="none" stroke="url(#gsw)" stroke-width="0.6" opacity="0.39"/><path d="M-13 520 C 366 443, 658 264, 900 85" fill="none" stroke="url(#gsw)" stroke-width="0.6" opacity="0.41"/><path d="M-10 520 C 370 440, 660 260, 900 90" fill="none" stroke="url(#gsw)" stroke-width="0.6" opacity="0.43"/><path d="M-7 520 C 374 437, 662 256, 900 95" fill="none" stroke="url(#gsw)" stroke-width="0.6" opacity="0.44"/><path d="M-4 520 C 378 434, 664 252, 900 100" fill="none" stroke="url(#gsw)" stroke-width="0.6" opacity="0.46"/><path d="M-1 520 C 382 431, 666 248, 900 105" fill="none" stroke="url(#gsw)" stroke-width="0.6" opacity="0.48"/><path d="M2 520 C 386 428, 668 244, 900 110" fill="none" stroke="url(#gsw)" stroke-width="1.2" opacity="0.50"/><path d="M5 520 C 390 425, 670 240, 900 115" fill="none" stroke="url(#gsw)" stroke-width="0.6" opacity="0.51"/><path d="M8 520 C 394 422, 672 236, 900 120" fill="none" stroke="url(#gsw)" stroke-width="0.6" opacity="0.53"/><path d="M11 520 C 398 419, 674 232, 900 125" fill="none" stroke="url(#gsw)" stroke-width="0.6" opacity="0.55"/><path d="M14 520 C 402 416, 676 228, 900 130" fill="none" stroke="url(#gsw)" stroke-width="0.6" opacity="0.57"/><path d="M17 520 C 406 413, 678 224, 900 135" fill="none" stroke="url(#gsw)" stroke-width="0.6" opacity="0.59"/><path d="M20 520 C 410 410, 680 220, 900 140" fill="none" stroke="url(#gsw)" stroke-width="0.6" opacity="0.60"/><path d="M23 520 C 414 407, 682 216, 900 145" fill="none" stroke="url(#gsw)" stroke-width="1.2" opacity="0.62"/><path d="M26 520 C 418 404, 684 212, 900 150" fill="none" stroke="url(#gsw)" stroke-width="0.6" opacity="0.64"/><path d="M29 520 C 422 401, 686 208, 900 155" fill="none" stroke="url(#gsw)" stroke-width="0.6" opacity="0.66"/><path d="M32 520 C 426 398, 688 204, 900 160" fill="none" stroke="url(#gsw)" stroke-width="0.6" opacity="0.67"/><path d="M35 520 C 430 395, 690 200, 900 165" fill="none" stroke="url(#gsw)" stroke-width="0.6" opacity="0.69"/><path d="M38 520 C 434 392, 692 196, 900 170" fill="none" stroke="url(#gsw)" stroke-width="0.6" opacity="0.71"/><path d="M41 520 C 438 389, 694 192, 900 175" fill="none" stroke="url(#gsw)" stroke-width="0.6" opacity="0.73"/><path d="M44 520 C 442 386, 696 188, 900 180" fill="none" stroke="url(#gsw)" stroke-width="1.2" opacity="0.74"/><path d="M47 520 C 446 383, 698 184, 900 185" fill="none" stroke="url(#gsw)" stroke-width="0.6" opacity="0.76"/><path d="M50 520 C 450 380, 700 180, 900 190" fill="none" stroke="url(#gsw)" stroke-width="0.6" opacity="0.78"/><path d="M53 520 C 454 377, 702 176, 900 195" fill="none" stroke="url(#gsw)" stroke-width="0.6" opacity="0.80"/><path d="M56 520 C 458 374, 704 172, 900 200" fill="none" stroke="url(#gsw)" stroke-width="0.6" opacity="0.81"/><path d="M59 520 C 462 371, 706 168, 900 205" fill="none" stroke="url(#gsw)" stroke-width="0.6" opacity="0.83"/>
+  </svg>
+  <div class="gfoot-news">
+    <div class="gfoot-news-t">
+      <span class="gfoot-kick">Stay updated</span>
+      <h2>Insights. Milestones. <em>What's Next.</em></h2>
+      <p>Subscribe for curated updates on our developments, company news and the evolving real estate landscape across the Tricity.</p>
     </div>
-    <div><span class="lbl">Explore</span><a href="/">Home</a><a href="/aveda-arenium">Aveda Arenium</a><a href="/connect">Work with us</a><a href="/contact">Visit us</a></div>
-    <div><span class="lbl">Work with us</span><a href="/connect#careers">Careers</a><a href="/connect#partners">Channel partners</a><a href="/connect#land">Land owners &amp; JV</a><a href="/connect#vendors">Vendors &amp; investors</a></div>
-    <div><span class="lbl">Corporate office</span><span>World Tech 83, Ground Floor, Plot I-9, IT City Road, Sector 83, Mohali, Punjab 140306</span><a data-phone href="#"></a><a data-email href="#"></a>
-      <span style="display:flex;gap:16px;margin-top:8px" data-hide-empty><a data-social="instagram" href="#">Instagram</a><a data-social="facebook" href="#">Facebook</a><a data-social="youtube" href="#">YouTube</a><a data-social="linkedin" href="#">LinkedIn</a></span></div>
+    <form class="lf gfoot-form" data-type="newsletter" data-need="email">
+      <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="gfoot-form-row"><label class="sr" for="nl-email">Email</label><input id="nl-email" name="email" type="email" autocomplete="email" placeholder="Enter your email address"><button type="submit">Subscribe <svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 10 10 2M4 2h6v6"/></svg></button></div>
+      <p class="err" role="alert"></p>
+    </form>
+    <div class="lf-done" hidden><h3 data-thx>Thank you.</h3><p>You're subscribed. We'll write when there's something worth sharing.</p></div>
   </div>
-  <div class="gfoot-big" aria-hidden="true">DKG <em>Landcorp</em></div>
-  <div class="gfoot-bot"><span>© 2026 DKG Landcorp, an Entity by DMR Builders · Developing With Purpose</span><nav><a href="/privacy">Privacy</a><span data-rera="aveda">RERA <span data-rera-no></span></span></nav></div>
+  <div class="gfoot-main">
+    <div class="gfoot-brand">
+      <img src="/img/dkg-logo-white.png" alt="DKG Landcorp" width="437" height="256">
+      <span class="gfoot-kick">Developing with purpose</span>
+    </div>
+    <nav class="gfoot-col" aria-label="Explore"><span class="gfoot-kick">Explore</span><a href="/">Home</a><a href="/#legacy">About Us</a><a href="/#promise">Our Approach</a><a href="/aveda-arenium">Our Developments</a><a href="/#vision">Vision &amp; Mission</a><a href="/contact">Contact Us</a></nav>
+    <nav class="gfoot-col" aria-label="Work with us"><span class="gfoot-kick">Work with us</span><a href="/connect#careers">Careers</a><a href="/connect#partners">Channel Partners</a><a href="/connect#land">Land Owners &amp; JV</a><a href="/connect#vendors">Vendors &amp; Investors</a></nav>
+    <div class="gfoot-col gfoot-office"><span class="gfoot-kick">Corporate office</span>
+      <p><svg viewBox="0 0 24 24" fill="currentColor" class="pin"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg><span>World Tech 83, Ground Floor,<br>Plot I-9, IT City Road, Sector 83,<br>Mohali, Punjab 140306</span></p>
+      <a data-phone href="#"></a><a data-email href="#"></a>
+      <div class="gfoot-social" data-hide-empty><a data-social="linkedin" href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 9h-3v11h3V9Zm.3-3.4a1.8 1.8 0 1 0-3.6 0 1.8 1.8 0 0 0 3.6 0ZM20.5 13.4c0-3-1.6-4.6-3.9-4.6-1.8 0-2.6 1-3 1.7V9h-3v11h3v-5.9c0-1.6.6-2.6 2-2.6 1.3 0 1.9.9 1.9 2.6V20h3v-6.6Z"/></svg></a><a data-social="instagram" href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8" fill="currentColor"/></svg></a><a data-social="youtube" href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8ZM10 15V9l5.2 3L10 15Z"/></svg></a><a data-social="facebook" href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21h3Z"/></svg></a></div>
+    </div>
+  </div>
+  <div class="gfoot-bot"><span>© 2026 DKG Landcorp. All Rights Reserved.</span><nav><a href="/privacy">Privacy Policy</a><span data-rera="aveda">RERA <span data-rera-no></span></span></nav></div>
 </footer>
 <div class="gmenu" id="gmenu" aria-hidden="true" role="dialog" aria-label="Site menu">
   <div class="gmenu-top"><a class="gnav-wm" href="/">DKG Landcorp</a><button type="button" data-menu-close>Close</button></div>
@@ -526,7 +576,7 @@
 </div>
 <a class="wa" id="wa" data-whatsapp href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.9-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg><span>Chat on WhatsApp</span></a>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
-<script src="/assets/site.js?v=20261128d"></script>
+<script src="/assets/site.js?v=20261130"></script>
 
 <script>
 (function () {

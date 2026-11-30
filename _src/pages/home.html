@@ -40,21 +40,27 @@
   .hero-logo { width: 36vw; }
 }
 
-.legacy { background: var(--espresso); color: var(--bone); position: relative; overflow: hidden; }
+.legacy { background: radial-gradient(ellipse 70% 90% at 22% 50%, #3b2517 0%, #24170f 48%, #170f0b 100%); color: var(--bone); position: relative; overflow: hidden; }
 .legacy-in { position: relative; display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; align-items: center; }
 .legacy-flower { margin: 0; position: relative; align-self: stretch; }
-.legacy-flower img { position: absolute; left: -6vw; top: 50%; width: min(64vw, 980px); height: auto; transform-origin: 22% 55%; will-change: transform, opacity; opacity: 0; filter: drop-shadow(0 30px 60px #00000080); }
-.legacy-txt { display: grid; gap: 28px; align-content: center; padding: clamp(96px, 14vh, 160px) var(--gutr) clamp(96px, 14vh, 160px) clamp(16px, 3vw, 48px); position: relative; z-index: 1; }
-.legacy-txt .body { color: #f4efe9cc; max-width: 520px; margin: 0; }
-.legacy-txt .body b { color: var(--bone); font-weight: 600; }
-.legacy-note { border-top: 1px solid var(--hair-d15); padding-top: 20px; }
-.counts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 16px; max-width: 560px; }
-.counts > div { border-top: 1px solid var(--hair-d15); padding-top: 14px; display: grid; gap: 8px; align-content: start; }
-.counts .lbl { color: var(--taupe); }
-.num { font: 400 clamp(48px, 5.2vw, 80px)/.9 var(--serif); letter-spacing: -.04em; display: flex; align-items: baseline; gap: 4px; }
-.num small { font-size: .34em; color: var(--taupe); letter-spacing: -.01em; }
+.legacy-flower img { position: absolute; left: -8vw; top: 50%; width: min(70vw, 1100px); height: auto; transform-origin: 22% 55%; will-change: transform, opacity; opacity: 0; filter: drop-shadow(0 30px 60px #00000080); }
+.legacy-txt { display: grid; gap: 22px; align-content: center; padding: clamp(96px, 14vh, 160px) var(--gutr) clamp(96px, 14vh, 160px) clamp(16px, 3vw, 48px); position: relative; z-index: 1; max-width: 720px; }
+.gold-lbl { color: #d9b27c !important; display: flex; align-items: center; gap: 28px; letter-spacing: .08em !important; }
+.gold-lbl::after { content: ''; width: 120px; height: 1px; background: #c9a46e; }
+.legacy-txt .dxl { color: #fbf3e7; font-size: clamp(44px, 4.4vw, 68px); }
+.legacy-txt .dxl em { color: #e0b77e; }
+.legacy-txt .body { color: #f4ece0d9; max-width: 560px; margin: 0; font-size: 15px; line-height: 1.6; }
+.counts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 700px; border-top: 1px solid #c9a46e8c; padding-top: 28px; margin-top: 18px; }
+.counts > div { display: grid; gap: 12px; align-content: start; padding: 0 24px; border-left: 1px solid #c9a46e59; }
+.counts > div:first-child { padding-left: 0; border-left: 0; }
+.counts .lbl { color: #f1e6d6cc; letter-spacing: .1em; line-height: 1.5; }
+.num { font: 400 clamp(52px, 5.4vw, 84px)/.9 var(--serif); letter-spacing: -.04em; display: flex; align-items: baseline; gap: 4px; color: #fbf3e7; }
+.num small { font-size: .42em; color: #e0b77e; letter-spacing: -.01em; }
+.num small.it { font-style: italic; }
 .ip img { position: absolute; left: 0; top: -10%; width: 100%; height: 120%; object-fit: cover; will-change: transform; }
 @media (max-width: 820px) {
+  .counts > div { padding: 0 12px; } .gold-lbl::after { width: 48px; }
+  .num { font-size: 40px; } .counts .lbl { font-size: 9px; letter-spacing: .06em; }
   .legacy-in { grid-template-columns: 1fr; min-height: 0; }
   .legacy-flower { height: 62vw; } .legacy-flower img { width: 110vw; left: -24vw; }
   .legacy-txt { padding: 24px var(--gut) 96px; }
@@ -144,15 +150,37 @@
 .leader h3 { font: 400 30px/1 var(--serif); letter-spacing: -.03em; margin: 0; }
 @media (max-width: 820px) { .leaders { grid-template-columns: 1fr; } }
 
-.feat { position: relative; color: var(--bone); background: var(--espresso); }
-.feat-band { position: relative; height: 100vh; overflow: hidden; clip-path: inset(10% 8%); will-change: clip-path; }
-.feat-band img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); will-change: transform; }
-.feat-band::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, #161211e6 0%, #16121166 40%, #16121122 70%); }
-.feat-txt { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding-bottom: clamp(32px, 8vh, 80px); }
-.feat-stats { display: flex; gap: 32px; flex-wrap: wrap; }
-.feat-stats div { display: grid; gap: 4px; }
-.feat-stats b { font: 400 clamp(32px, 3vw, 44px)/.9 var(--serif); letter-spacing: -.03em; font-weight: 400; }
-.feat .links .tl { color: var(--bone); }
+.feat { position: relative; color: var(--bone); background: #120d0a; }
+.feat-band { position: relative; height: 100vh; min-height: 640px; overflow: hidden; clip-path: inset(10% 8%); will-change: clip-path; }
+.feat-band img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; transform: scale(1.12); will-change: transform; }
+.feat-band::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, #120d0af7 0%, #120d0ad9 26%, #120d0a59 50%, #120d0a00 66%), linear-gradient(to bottom, #120d0a99 0%, #120d0a00 18%); }
+.feat-txt { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: 0 clamp(16px, 5vw, 80px) clamp(28px, 6vh, 64px); display: grid; grid-template-columns: 1fr 1.05fr; gap: 24px 48px; align-items: end; }
+.feat-l { display: grid; gap: 22px; padding-bottom: 72px; }
+.feat-l .lbl { color: #f4ece0e6; letter-spacing: .06em; }
+.feat-h { margin: 0; font: 400 clamp(46px, 4.8vw, 76px)/.98 var(--serif); letter-spacing: -.03em; color: #fbf3e7; }
+.feat-h em { font-style: italic; }
+.feat-r { display: grid; gap: 26px; }
+.feat-r p { margin: 0; padding-left: 48px; border-left: 1px solid #f4ece040; font: 400 clamp(15px, 1.15vw, 18px)/1.45 var(--sans); color: #f4ece0e6; max-width: 600px; }
+.feat-stats { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; padding-left: 48px; border-left: 1px solid #f4ece040; }
+.feat-stats div { display: grid; gap: 6px; padding: 0 28px; border-left: 1px solid #f4ece033; }
+.feat-stats div:first-child { padding-left: 0; border-left: 0; }
+.feat-stats svg { width: 26px; height: 26px; color: #d9b27c; margin-bottom: 8px; }
+.feat-stats b { font: 400 clamp(26px, 2.2vw, 34px)/.95 var(--serif); letter-spacing: -.02em; font-weight: 400; color: #fbf3e7; }
+.feat-stats .lbl { color: #f4ece0cc; letter-spacing: .06em; }
+.feat-links { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; padding-left: 0; }
+.feat-links .tl { color: #fbf3e7; border-bottom: 0; width: auto; padding: 4px 0; gap: 18px; }
+.feat-links .tl + .tl { padding-left: 28px; border-left: 1px solid #f4ece040; }
+@media (max-width: 900px) {
+  .feat-band { height: auto; min-height: 0; aspect-ratio: auto; clip-path: none !important; }
+  .feat-band img { position: relative; height: 56vh; }
+  .feat-band::after { background: linear-gradient(to top, #120d0a 0%, #120d0a00 35%), linear-gradient(to bottom, #120d0a99 0%, #120d0a00 22%); }
+  .feat-txt { position: relative; grid-template-columns: 1fr; padding-top: 32px; }
+  .feat-l { padding-bottom: 0; }
+  .feat-r p, .feat-stats { padding-left: 0; border-left: 0; }
+  .feat-stats { grid-template-columns: 1fr 1fr; gap: 20px 0; }
+  .feat-stats div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .feat-links .tl + .tl { padding-left: 0; border-left: 0; }
+}
 
 .horizon-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: center; }
 .horizon-grid .ip { aspect-ratio: 1; }
@@ -235,14 +263,14 @@
   <div class="legacy-in">
     <figure class="legacy-flower" id="flower" aria-hidden="true"><img src="/assets/img/dkg/flower-cut.webp" alt="" loading="lazy" decoding="async"></figure>
     <div class="legacy-txt">
-      <span class="lbl" style="color:var(--taupe)">4.0 · Our legacy in numbers</span>
-      <h2 class="dxl rise" data-rise>Built on what <em>endures</em>.</h2>
-      <p class="body">Every structure the group has delivered was planned in detail before a single pour, built with modern construction technology and engineering excellence, and made to carry the region's daily movement for decades.</p>
-      <p class="body">That discipline is the foundation every DKG Landcorp home now stands on.</p>
+      <span class="lbl gold-lbl">Our legacy in numbers</span>
+      <h2 class="dxl rise" data-rise>A Legacy of Trust.<br>A Foundation for <em>Tomorrow</em>.</h2>
+      <p class="body">For over 25 years, the group behind DKG Landcorp has been driven by a simple belief: to build with purpose, deliver with integrity and create lasting value.</p>
+      <p class="body">What began with a commitment to quality has evolved into a trusted real estate enterprise, shaping landmark developments across the region and setting new benchmarks for thoughtful living.</p>
       <div class="counts" id="counts">
-        <div><span class="num"><span class="tnum" data-count="25">0</span><small>+</small></span><span class="lbl">Years of excellence, 2001–2026</span></div>
-        <div><span class="num"><span class="tnum" data-count="6">0</span><small>+</small></span><span class="lbl">Landmark public works</span></div>
-        <div><span class="num"><span class="tnum" data-count="12.28" data-dec="2">0</span><small>acres</small></span><span class="lbl">Flagship on PR-7</span></div>
+        <div><span class="num"><span class="tnum" data-count="25">0</span><small>+</small></span><span class="lbl">Years of excellence<br>(2001–2026)</span></div>
+        <div><span class="num"><span class="tnum" data-count="6">0</span><small>+</small></span><span class="lbl">Landmark<br>developments</span></div>
+        <div><span class="num"><span class="tnum" data-count="12.28" data-dec="2">0</span><small class="it">acres</small></span><span class="lbl">Flagship landholding<br>on PR-7</span></div>
       </div>
     </div>
   </div>
@@ -353,12 +381,20 @@
   <div class="feat-band" id="featband">
     <img src="/img/cover.webp" alt="Aveda Arenium's towers above the retail podium at dusk" loading="lazy" decoding="async">
   </div>
-  <div class="feat-txt wrap split">
-    <div class="stack"><span class="lbl" style="color:#f4efe9cc">10.0 · Our flagship</span><h2 class="dxl">Aveda <em>Arenium</em>.</h2></div>
-    <div class="rc stack" style="align-self:end">
-      <p class="body" style="color:#f4efe9d9">Six towers above a retail and clubhouse podium on 12.28 acres of GMADA Aerocity, five minutes from Chandigarh International Airport. Architecture by Studio Symbiosis.</p>
-      <div class="feat-stats"><div><b class="tnum">6</b><span class="lbl" style="color:#f4efe9b3">Towers</span></div><div><b class="tnum">4</b><span class="lbl" style="color:#f4efe9b3">Typologies</span></div><div><b class="tnum">3,080–7,000</b><span class="lbl" style="color:#f4efe9b3">Sq ft</span></div></div>
-      <div class="links"><a class="tl" href="/aveda-arenium">Explore the project{{arrow}}</a><button class="tl" type="button" data-enquire="brochure" data-project="Aveda Arenium">Get the brochure<span class="dot"></span></button><button class="tl" type="button" data-enquire="visit" data-project="Aveda Arenium">Book a site visit<span class="dot"></span></button></div>
+  <div class="feat-txt">
+    <div class="feat-l">
+      <span class="lbl">10.0 · Our flagship</span>
+      <h2 class="feat-h">A New Benchmark<br>in <em>Luxury</em> Living.</h2>
+    </div>
+    <div class="feat-r">
+      <p>A landmark development in Mohali's Aerocity, thoughtfully planned across 12.28 acres at a prime, well-connected location near the International Airport, in collaboration with Studio Symbiosis.</p>
+      <div class="feat-stats">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="m2 12 10 5 10-5M2 16l10 5 10-5"/></svg><b class="tnum">~12.28</b><span class="lbl">Acres</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 21V5l7-2v18M11 21V8h9v13M2 21h20M7 8h1M7 12h1M7 16h1M14 11h3M14 14h3M14 17h3"/></svg><b class="tnum">6</b><span class="lbl">Towers</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="3" width="7.5" height="7.5" rx="1"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1"/></svg><b class="tnum">4</b><span class="lbl">Typologies</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M9 3H3v6M15 3h6v6M3 15v6h6M21 15v6h-6M3 3l6 6M21 3l-6 6M3 21l6-6M21 21l-6-6"/></svg><b class="tnum">3,080–7,000</b><span class="lbl">Sq ft</span></div>
+      </div>
+      <div class="feat-links"><a class="tl" href="/aveda-arenium">Explore our vision{{arrow}}</a><button class="tl" type="button" data-enquire="general" data-project="Aveda Arenium">Get in touch<span class="dot"></span></button><button class="tl" type="button" data-enquire="brochure" data-project="Aveda Arenium">Register your interest<span class="dot"></span></button></div>
     </div>
   </div>
 </section>
@@ -370,7 +406,7 @@
     <div class="stack" style="padding-left:clamp(0px,4vw,64px)">
       <span class="lbl muted">11.0 · On the horizon</span>
       <h2 class="dxl rise" data-rise>A new chapter in Tricity's <em>real estate</em>.</h2>
-      <p class="body">More DKG landmarks are in planning. Register now and you will hear about each launch first, with early access before public release.</p>
+      <p class="body">A landmark development is on the horizon. Register your interest to be among the first to receive exclusive updates, as we prepare to unveil a significant addition to the Tricity skyline.</p>
       <form class="lf" data-type="future-launch" style="max-width:440px">
         <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
         <div class="f2"><div class="f"><label for="h-name">Name</label><input id="h-name" name="name" autocomplete="name" placeholder="Your name"></div><div class="f"><label for="h-phone">Mobile</label><input id="h-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91"></div></div>
