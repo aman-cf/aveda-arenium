@@ -222,6 +222,32 @@
 .enq .lf input, .enq .lf select { font-size: 18px; padding: 6px 0 8px; border-bottom-color: #ffffff40; }
 .enq .lf label { color: #f8e9e2b3; }
 .enq .lf .consent, .enq .lf .consent span { color: #f8e9e2bf; }
+/* 13.0 DKG in the news */
+.news { position: relative; isolation: isolate; overflow: hidden; background: linear-gradient(180deg, #f7f2ea 0%, #efe6d9 100%); }
+.news::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .4; mix-blend-mode: multiply;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55  0 0 0 0 .45  0 0 0 0 .35  0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.news::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), #a87c4514 calc(25% - 1px) 25%); }
+.news-head { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px 48px; padding-bottom: 28px; border-bottom: 1px solid #16121126; }
+.news-head .gold-lbl { color: #a87c45 !important; margin-bottom: 18px; }
+.news-head .gold-lbl::after { background: #a87c45; }
+.news-head .dxl em { color: #a87c45; }
+.news-head p { margin: 0; max-width: 340px; font-size: 14px; line-height: 1.6; color: #4a413e; }
+.news-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 3vw, 48px); margin-top: clamp(32px, 5vh, 56px); }
+.news-card { display: grid; grid-template-rows: auto 1fr; text-decoration: none; color: var(--espresso); background: #fffdf9; border: 1px solid #16121114; border-radius: 4px; overflow: hidden; box-shadow: 0 30px 60px -40px #3b2a1a66; transition: opacity .9s var(--ease), transform .5s var(--ease), box-shadow .5s var(--ease); }
+.news-card:hover, .news-card:focus-visible { transform: translateY(-6px); box-shadow: 0 40px 70px -36px #3b2a1a88; }
+.news-card figure { margin: 0; position: relative; aspect-ratio: 16/9; overflow: hidden; }
+.news-card figure img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+.news-card:hover figure img { transform: scale(1.05); }
+.news-card figure span { position: absolute; left: 18px; top: 18px; padding: 8px 12px; background: #161211d9; color: #fbf3e7; font: 600 10px/1 var(--sans); text-transform: uppercase; letter-spacing: .12em; border-radius: 2px; }
+.news-body { display: grid; align-content: start; gap: 16px; padding: 26px 28px 28px; }
+.news-pub { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid #16121118; }
+.news-pub b { font: 400 26px/1 var(--serif); letter-spacing: -.01em; font-weight: 400; }
+.news-pub small { font: 600 10px/1 var(--sans); text-transform: uppercase; letter-spacing: .12em; color: #a87c45; }
+.news-body h3 { margin: 0; font: 400 clamp(24px, 2.2vw, 32px)/1.06 var(--serif); letter-spacing: -.02em; text-wrap: balance; }
+.news-go { display: inline-flex; align-items: center; gap: 10px; margin-top: 6px; font: 600 11px/1 var(--sans); text-transform: uppercase; letter-spacing: .1em; color: var(--espresso); }
+.news-go i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 1px solid #a87c45; color: #a87c45; font-style: normal; transition: background .3s, color .3s; }
+.news-card:hover .news-go i { background: #a87c45; color: #fffdf9; }
+@media (max-width: 900px) { .news-head { grid-template-columns: 1fr; } .news-grid { grid-template-columns: 1fr; } .news::after { display: none; } .news-body { padding: 22px 20px 24px; } }
 </style>
 
 <!--@nav home-->
@@ -441,8 +467,8 @@
     <div class="split"><span class="lbl muted">12.0 · Find your way in</span><h2 class="dxl rc">Buy, partner or build a <em>career</em> with us.</h2></div>
     <div class="doors">
       <a class="door up" href="/aveda-arenium"><img src="/assets/img/dkg/prestige.webp" alt="A bright, minimal living space" loading="lazy" decoding="async"><span class="door-t"><span class="lbl">For home buyers</span><span class="ttl">Buy a home</span><span class="tl">Aveda Arenium{{arrow}}</span></span></a>
-      <a class="door up" href="/connect#partners" style="transition-delay:.1s"><img src="/assets/img/dkg/handshake.webp" alt="Two hands clasped in a firm grip" loading="lazy" decoding="async"><span class="door-t"><span class="lbl">Brokers, land owners, vendors</span><span class="ttl">Partner with us</span><span class="tl">Connect{{arrow}}</span></span></a>
-      <a class="door up" href="/connect#careers" style="transition-delay:.2s"><img src="/assets/img/dkg/team.webp" alt="A team walking through a glass atrium at sunset" loading="lazy" decoding="async"><span class="door-t"><span class="lbl">Careers</span><span class="ttl">Build your career</span><span class="tl">Join DKG{{arrow}}</span></span></a>
+      <a class="door up" href="/connect#partners" style="transition-delay:.1s"><img src="/assets/img/dkg/ww-partners.webp" alt="DKG Landcorp sales gallery with a bronze logo wall" loading="lazy" decoding="async"><span class="door-t"><span class="lbl">Brokers, land owners, vendors</span><span class="ttl">Partner with us</span><span class="tl">Connect{{arrow}}</span></span></a>
+      <a class="door up" href="/connect#careers" style="transition-delay:.2s"><img src="/assets/img/dkg/ww-careers.webp" alt="DKG Landcorp team reviewing plans in the boardroom" loading="lazy" decoding="async"><span class="door-t"><span class="lbl">Careers</span><span class="ttl">Build your career</span><span class="tl">Join DKG{{arrow}}</span></span></a>
     </div>
   </div>
 </section>
@@ -457,6 +483,34 @@
 </section>
 
 <!--@/journal-->
+
+<!-- ============ 13.0 DKG in the news ============ -->
+<section class="sec pad news" id="news" data-nav-bg="#f7f2ea" aria-label="DKG in the news">
+  <div class="wrap">
+    <div class="news-head">
+      <div><span class="lbl gold-lbl">In the press</span><h2 class="dxl">DKG in <em>the News.</em></h2></div>
+      <p>Milestones and stories from DKG Landcorp, as covered by leading national publications.</p>
+    </div>
+    <div class="news-grid">
+      <a class="news-card up" href="https://www.livemint.com/focus/dkg-landcorp-expands-its-mohali-footprint-with-acquisition-of-adjoining-6-acre-parcel-11787990250254.html" target="_blank" rel="noopener">
+        <figure><img src="/img/site-phases.webp" alt="Aerial view of DKG Landcorp's land parcel in Mohali" loading="lazy" decoding="async"><span>Expansion</span></figure>
+        <div class="news-body">
+          <div class="news-pub"><b>Mint</b><small>Focus</small></div>
+          <h3>DKG Landcorp expands its Mohali footprint with acquisition of adjoining 6-acre parcel</h3>
+          <span class="news-go"><i><svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 11 11 3M4.5 3H11v6.5"/></svg></i>Read on livemint.com</span>
+        </div>
+      </a>
+      <a class="news-card up" style="transition-delay:.1s" href="https://www.hindustantimes.com/genesis/a-new-beginning-dkg-landcorp-s-bhoomi-poojan-marks-a-new-chapter-for-the-tricity-101790866083176.html" target="_blank" rel="noopener">
+        <figure><img src="/assets/img/dkg/ww-land.webp" alt="DKG Landcorp logo on a stone wall in golden light" loading="lazy" decoding="async" style="object-position:50% 62%"><span>Milestone</span></figure>
+        <div class="news-body">
+          <div class="news-pub"><b>Hindustan Times</b><small>Genesis</small></div>
+          <h3>A new beginning: DKG Landcorp's Bhoomi Poojan marks a new chapter for the Tricity</h3>
+          <span class="news-go"><i><svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 11 11 3M4.5 3H11v6.5"/></svg></i>Read on hindustantimes.com</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
 
 <!-- ============ enquiry ============ -->
 <section class="sec pad enq on-dark" id="enquire" data-tone="dark" aria-label="Enquire">
