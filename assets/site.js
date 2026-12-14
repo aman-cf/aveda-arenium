@@ -169,6 +169,9 @@
     ['Visit us', 'Corporate office at World Tech 83, Sector 83, Mohali, with map and contact form', 'contact', 'contact visit us office address map phone email directions'],
     ['Privacy policy', 'How DKG Landcorp handles your details', 'privacy', 'privacy policy data']
   ];
+  // while Aveda Arenium is in coming-soon mode, hide its section links and describe it as coming soon
+  var PROJECT_LIVE = false;
+  if (!PROJECT_LIVE) IDX = IDX.filter(function (r) { return r[2].indexOf('aveda-arenium#') !== 0; }).map(function (r) { return r[2] === 'aveda-arenium' ? ['Aveda Arenium · Coming soon', 'Coming soon on PR-7, GMADA Aerocity, minutes from Chandigarh International Airport', 'aveda-arenium', r[3] + ' coming soon launch site visit airport'] : r; });
   var srch = $('#gsrch'), sq = $('#gsrch-q'), sres = $('#gsrch-res'), sBtns = $$('[data-search]');
   function srchOpen(o) {
     if (!srch) return; srch.classList.toggle('open', o); srch.setAttribute('aria-hidden', o ? 'false' : 'true');

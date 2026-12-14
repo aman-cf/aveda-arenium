@@ -12,7 +12,9 @@ const SITE = 'https://dkglandcorp.com';
 // The Journal (blog) is built but switched off for launch. Set to true to bring back its links and home section,
 // and restore the /blog rewrites in vercel.json (see docs/LEADS.md).
 const JOURNAL = false;
-const V = '20261201b';                                   // bump to refresh cached CSS/JS
+// false: /aveda-arenium shows the coming-soon film (pages/aveda-soon.html); the full project page stays in pages/aveda-arenium.html. Set true to relaunch it.
+const PROJECT_LIVE = false;
+const V = '20261214a';                                   // bump to refresh cached CSS/JS
 
 const arrow = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 8.5 L8.5 1.5 M3 1.5 H8.5 V7" fill="none" stroke="currentColor"/></svg>';
 const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.9-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>';
@@ -52,7 +54,7 @@ ${extra}
     return `<header class="gnav${brand === 'aveda' ? ' pre' : ''}" id="nav">
   <ul class="gnav-links">
     <li><a href="/"${cur('home')}>Home</a></li>
-    <li><a class="gbtn" href="/aveda-arenium"${cur('aveda')}>Aveda Arenium<span class="sub">· Project</span></a></li>
+    <li><a class="gbtn" href="/aveda-arenium"${cur('aveda')}>Aveda Arenium<span class="sub">· ${PROJECT_LIVE ? 'Project' : 'Coming soon'}</span></a></li>
     <li><a href="/connect"${cur('connect')}>Work with us</a></li>
 ${JOURNAL ? `    <li><a href="/blog"${cur('blog')}>Journal</a></li>
 ` : ''}  </ul>
@@ -174,7 +176,7 @@ function fill(src) {
     .replace(/<!--@scripts-->/, parts.scripts())
     .replace(/\{\{arrow\}\}/g, arrow);
 }
-const OUT = { 'home.html': 'index.html', 'aveda-arenium.html': 'aveda-arenium/index.html', 'connect.html': 'connect/index.html', 'contact.html': 'contact/index.html', 'privacy.html': 'privacy/index.html', '404.html': '404.html' };
+const OUT = { 'home.html': 'index.html', [PROJECT_LIVE ? 'aveda-arenium.html' : 'aveda-soon.html']: 'aveda-arenium/index.html', 'connect.html': 'connect/index.html', 'contact.html': 'contact/index.html', 'privacy.html': 'privacy/index.html', '404.html': '404.html' };
 for (const f of readdirSync(join(SRC, 'pages'))) {
   if (!OUT[f]) continue;
   const html = fill(readFileSync(join(SRC, 'pages', f), 'utf8'));
