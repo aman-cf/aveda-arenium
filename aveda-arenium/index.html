@@ -31,11 +31,11 @@
 .soon::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity 1.6s var(--ease);
   background: linear-gradient(to top, #120d0ae6 0%, #120d0a99 28%, #120d0a00 58%), linear-gradient(to bottom, #120d0a99 0%, #120d0a00 22%), radial-gradient(70% 60% at 18% 85%, #120d0a80, #120d0a00 70%); }
 .soon.done::after { opacity: 1; }
-.soon-txt { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: 0 var(--gutr) calc(clamp(28px, 7vh, 72px) + env(safe-area-inset-bottom, 0px)) var(--gut); display: grid; grid-template-columns: 1.2fr 1fr; align-items: end; gap: 24px 64px; }
+.soon-txt { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: 0 var(--gutr) calc(clamp(28px, 7vh, 72px) + env(safe-area-inset-bottom, 0px)) var(--gut); display: grid; justify-items: start; gap: 22px; }
 .soon-l { display: grid; gap: 18px; }
 .soon-kick { display: flex; align-items: center; gap: 16px; font: 600 11px/1.2 var(--sans); text-transform: uppercase; letter-spacing: .14em; color: #e0b77e; }
 .soon-kick::before { content: ''; width: 44px; height: 1px; background: currentColor; }
-.soon h1 { margin: 0; font: 400 clamp(64px, 9vw, 150px)/.86 var(--serif); letter-spacing: -.04em; color: #fbf3e7; }
+.soon h1 { margin: 0; font: 400 clamp(54px, 7.4vw, 124px)/.9 var(--serif); letter-spacing: -.04em; color: #fbf3e7; }
 .soon h1 em { color: #e0b77e; }
 .soon-by { font: 400 clamp(17px, 1.5vw, 22px)/1.35 var(--serif); color: #f4ece0e6; max-width: 560px; margin: 0; }
 .soon-r { display: grid; gap: 22px; justify-items: start; padding-left: 40px; border-left: 1px solid transparent; transition: border-color 1.2s var(--ease) .4s; }
@@ -98,22 +98,9 @@
   <video id="soonv" muted playsinline preload="auto" poster="/img/soon/soon-start.webp" aria-hidden="true"></video>
   <img class="soon-still" src="/img/soon/soon-end.webp" alt="Aerial view at dusk of an airport with a plane on the runway, and new towers along the road beyond">
   <div class="soon-txt">
-    <div class="soon-l">
-      <span class="soon-kick rv">Coming soon · PR-7, Aerocity, Mohali</span>
-      <h1><span class="w"><span>Aveda</span></span> <span class="w"><span><em>Arenium</em></span></span></h1>
-      <p class="soon-by rv d2">A landmark residence by DKG Landcorp, minutes from Chandigarh International Airport, Mohali.</p>
-    </div>
-    <div class="soon-r">
-      <div class="soon-facts rv d3">
-        <div><b>5 min</b><span>To the airport</span></div>
-        <div><b>6</b><span>Towers</span></div>
-        <div><b>12.28</b><span>Acres on PR-7</span></div>
-      </div>
-      <div class="soon-act rv d4">
-        <button class="soon-btn" type="button" data-enquire="visit" data-project="Aveda Arenium">Book a site visit <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 7h12M8 2l5 5-5 5"/></svg></button>
-        <button class="soon-replay" type="button" id="replay"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2.5 8a5.5 5.5 0 1 0 1.6-3.9M2.5 2.5v3h3"/></svg>Replay the film</button>
-      </div>
-    </div>
+    <h1><span class="w"><span>Coming soon</span></span><br><span class="w"><span><em>Aveda Arenium</em></span></span></h1>
+    <p class="soon-by rv d2">A project by DKG Landcorp, near Chandigarh International Airport, Mohali.</p>
+    <div class="rv d3"><button class="soon-btn" type="button" data-enquire="visit" data-project="Aveda Arenium">Book a site visit <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 7h12M8 2l5 5-5 5"/></svg></button></div>
   </div>
   <button class="soon-skip" type="button" id="skip">Skip intro</button>
 </section>
@@ -206,7 +193,7 @@
   v.addEventListener('timeupdate', function () { if (v.duration && v.currentTime > v.duration - 1.6) finish(); });
   v.addEventListener('ended', finish);
   $('#skip').addEventListener('click', function () { v.pause(); if (v.duration) v.currentTime = v.duration - .05; finish(); });
-  $('#replay').addEventListener('click', function () { sec.classList.remove('done', 'reduced'); v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(finish); });
+  if ($('#replay')) $('#replay').addEventListener('click', function () { sec.classList.remove('done', 'reduced'); v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(finish); });
 })();
 </script>
 </body>
