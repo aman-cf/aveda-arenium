@@ -40,6 +40,10 @@
 .soon.done h1 .w + .w > span { transition-delay: .12s; }
 .soon-skip { position: absolute; z-index: 3; right: var(--gutr); bottom: calc(24px + env(safe-area-inset-bottom, 0px)); background: none; border: 1px solid #f4ece055; color: #f4ece0cc; border-radius: 40px; padding: 10px 16px; font: 600 10px/1 var(--sans); text-transform: uppercase; letter-spacing: .12em; cursor: pointer; transition: opacity .6s; }
 .soon.done .soon-skip { opacity: 0; pointer-events: none; }
+.soon-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; }
+.soon-watch { display: none; align-items: center; gap: 10px; background: none; border: 0; padding: 6px 0; color: #f4ece0e6; font: 600 11px/1 var(--sans); text-transform: uppercase; letter-spacing: .12em; cursor: pointer; }
+.soon-watch svg { width: 12px; height: 12px; color: #e0b77e; }
+.soon.blocked .soon-watch { display: inline-flex; }
 @media (max-width: 900px) {
   .soon-txt { grid-template-columns: 1fr; gap: 22px; }
   .soon-r { padding-left: 0; border-left: 0; }
@@ -65,7 +69,7 @@
   <div class="soon-txt">
     <h1><span class="w"><span>Coming soon</span></span><br><span class="w"><span><em>Aveda Arenium</em></span></span></h1>
     <p class="soon-by rv d2">A project by DKG Landcorp, near Chandigarh International Airport, Mohali.</p>
-    <div class="rv d3"><button class="soon-btn" type="button" data-enquire="visit" data-project="Aveda Arenium">Book a site visit <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 7h12M8 2l5 5-5 5"/></svg></button></div>
+    <div class="rv d3 soon-acts"><button class="soon-btn" type="button" data-enquire="visit" data-project="Aveda Arenium">Book a site visit <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 7h12M8 2l5 5-5 5"/></svg></button><button class="soon-watch" type="button" id="watch"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9.5-5.5z"/></svg>Watch the film</button></div>
   </div>
   <button class="soon-skip" type="button" id="skip">Skip intro</button>
 </section>
@@ -79,7 +83,10 @@
   var sec = $('#soon'), v = $('#soonv'), pre = $('#pre'), preStart = performance.now(), preOut = false, shown = 0, started = false;
   var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var small = matchMedia('(max-width: 900px)').matches;
+  // Safari and iOS only autoplay when muted is set as a property too, and only load once asked
+  v.muted = true; v.defaultMuted = true; v.playsInline = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
   v.src = small ? '/img/soon/soon-720.mp4' : '/img/soon/soon-1080.mp4';
+  try { v.load(); } catch (e) {}
 
   /* loading screen: same as the home page */
   $('#prewm').innerHTML = 'DKG Landcorp'.split('').map(function (ch, i) { return '<span style="transition-delay:' + (.25 + i * .045).toFixed(2) + 's">' + (ch === ' ' ? '&nbsp;' : ch) + '</span>'; }).join('');
@@ -92,21 +99,38 @@
   }
   function buffered() { try { if (v.duration && v.buffered.length) return v.buffered.end(v.buffered.length - 1) / v.duration; } catch (e) {} return 0; }
   var poll = setInterval(function () { progress(Math.max(buffered(), Math.min(.9, (performance.now() - preStart) / 9000))); }, 120);
-  v.addEventListener('canplaythrough', function () { clearInterval(poll); progress(1); });
-  setTimeout(function () { clearInterval(poll); progress(1); }, 10000);
+  function ready() { clearInterval(poll); progress(1); }
+  v.addEventListener('canplaythrough', ready);
+  v.addEventListener('loadeddata', function () { setTimeout(ready, 1500); });   // iOS often never fires canplaythrough
+  setTimeout(ready, 7000);
 
   function finish() { sec.classList.add('done'); }
   function play() {
     if (started) return; started = true;
     if (reduced) { sec.classList.add('reduced'); finish(); return; }
-    v.currentTime = 0;
-    var p = v.play(); if (p && p.catch) p.catch(function () { sec.classList.add('reduced'); finish(); });
+    start();
+  }
+  function start() {
+    sec.classList.remove('blocked');
+    v.muted = true;
+    try { if (v.currentTime > 0) v.currentTime = 0; } catch (e) {}
+    var p; try { p = v.play(); } catch (e) { blocked(); return; }
+    if (p && p.then) p.then(watch, blocked); else watch();
+  }
+  // if the browser refuses or stalls (Low Power Mode, data saver), show the message over the last frame
+  // and let the first tap anywhere start the film
+  function watch() { setTimeout(function () { if (v.paused && !sec.classList.contains('done')) blocked(); }, 1800); }
+  function blocked() {
+    sec.classList.add('blocked', 'reduced'); finish();
+    var go = function (e) { if (e && e.target && e.target.closest && e.target.closest('button,a,[data-enquire]')) return; off(); sec.classList.remove('done', 'reduced'); start(); };
+    var off = function () { ['pointerdown', 'touchstart', 'keydown'].forEach(function (t) { document.removeEventListener(t, go, true); }); };
+    ['pointerdown', 'touchstart', 'keydown'].forEach(function (t) { document.addEventListener(t, go, true); });
   }
   // bring the words in while the plane rolls down the runway
   v.addEventListener('timeupdate', function () { if (v.duration && v.currentTime > v.duration - 1.6) finish(); });
   v.addEventListener('ended', finish);
   $('#skip').addEventListener('click', function () { v.pause(); if (v.duration) v.currentTime = v.duration - .05; finish(); });
-  if ($('#replay')) $('#replay').addEventListener('click', function () { sec.classList.remove('done', 'reduced'); v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(finish); });
+  $('#watch').addEventListener('click', function () { sec.classList.remove('done', 'reduced'); start(); });
 })();
 </script>
 </body>
